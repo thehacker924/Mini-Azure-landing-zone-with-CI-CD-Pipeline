@@ -1,0 +1,14 @@
+name: CI-CD pipline
+on:
+    workflow_dispatch:
+permissions:
+    id-token: write
+    contents: read
+
+jobs:
+    terraform:
+        name: terraform
+        runs-on: ubuntu-latest
+        steps:
+          - name: checkout
+            uses: actions/checkout@v7
