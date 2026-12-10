@@ -1,6 +1,9 @@
-name: CI-CD pipline
+name: CI-CD pipeline
 on:
     workflow_dispatch:
+    push:
+        branches:
+          - main 
 permissions:
     id-token: write
     contents: read
@@ -37,3 +40,5 @@ jobs:
             run: terraform init
           - name: terraform plan
             run: terraform plan
+          - name: terraform apply
+            run: terraform apply -auto-approve
