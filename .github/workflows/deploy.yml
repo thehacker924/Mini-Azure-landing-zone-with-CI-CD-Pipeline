@@ -9,6 +9,15 @@ jobs:
     terraform:
         name: terraform
         runs-on: ubuntu-latest
+        env:
+            ARM_USE_OIDC: true
+            ARM_CLIENT_ID: ${{secrets.AZURE_CLIENT_ID}}
+            ARM_TENANT_ID: ${{secrets.AZURE_TENANT_ID}}
+            ARM_SUBSCRIPTION_ID: ${{secrets.AZURE_SUBSCRIPTION_ID}}
+            TF_VAR_region: "eastus2"
+            TF_VAR_resource_group_name: "rg-net-prod-eus2-001"
+            TF_VAR_virtual_network_name: "vnet-hub-prod-eus2-001"
+            TF_VAR_subnet_name: "snet-spoke-prod-eus2-001"
         steps:
           - name: checkout
             uses: actions/checkout@v7
@@ -20,4 +29,11 @@ jobs:
                 subscription-id: ${{secrets.AZURE_SUBSCRIPTION_ID}}
           - name: shows account
             run: az account show
-               
+          - name: HashiCorp - Setup Terraform
+            uses: hashicorp/setup-terraform@v4.0.1
+            with:
+                terraform_version: 1.17.2
+          - name: terraform init
+            run: terraform init
+          - name: terraform plan
+            run: terraform plan
